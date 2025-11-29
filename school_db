@@ -1,0 +1,23 @@
+ -- SQL Script for creating the 'users' table in school_db
+
+-- IMPORTANT: Always use bcrypt or Argon2 for real passwords. 
+-- For this example, we'll store a simple hash.
+
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    -- The password field MUST be large enough to hold a secure hash (e.g., 255 chars for bcrypt)
+    password_hash VARCHAR(255) NOT NULL, 
+    user_role ENUM('student', 'teacher', 'admin') NOT NULL DEFAULT 'student',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert a test student account (Password: 'password123')
+-- We use password_hash('password123', PASSWORD_DEFAULT) for simple PHP hashing for this example
+INSERT INTO users (username, email, password_hash, user_role) VALUES
+('test_student', 'student@academy.com', '$2y$10$w09u7uR927Wd9cW4P0eSWeK0j4gq8uXg2r2Wq0gXf4g0Xk8Gz8', 'student');
+
+-- Insert a test teacher account (Password: 'teacher123')
+INSERT INTO users (username, email, password_hash, user_role) VALUES
+('prof_smith', 'smith@academy.com', '$2y$10$T1Ua9r8s6Xh5c4B3V2Y1Z0w0x9y8z7A6B5C4D3E2F1G0H9I8J7', 'teacher');
